@@ -1,0 +1,39 @@
+section,calculation,parameter,value,unit_or_interpretation
+A.1,push,limit,20,mm of axial error
+A.1,push,time_tolerance,110,ms
+B.6,shelf,layout_table,analysis/linear-exact.csv,continuous optima and numerical brackets
+D.3,one_stream,frequency_grid,0.10:0.01:0.70,61 values
+D.3,one_stream,load_multiplier,4,q divided by frequency
+D.3,one_stream,savings_ratios,3|5|8,A
+D.3,one_stream,log_reciprocal_error,8|32|128|512,L
+D.3,one_stream,paths_per_cell,512,independent binomial increments
+D.3,one_stream,seed,1991,simulation
+D.3,one_stream,bisections,42,also compare both one-sided endpoints
+D.3,one_stream,screen_grid,10001,candidates only
+D.3,one_stream,screen_distance,0.01,recompute the exponent for certification
+D.3,one_stream,boundary_margin,1e-6,added to the log boundary
+D.3,one_stream,look_increment,"max(1,ceil(.025 n))",new observations
+D.4,IKUN,probe_cap,190988,combined probes per run
+D.4,IKUN,risk_budget,0.05,probability
+D.4,IKUN,error_probability,0.05,probability
+E.2,paired,bootstrap_seed,225,13 complete base differences
+E.2,paired,resamples,20000,percentile interval
+E.2,paired,risk_budget,3.125,ppm
+E.2,paired,time_tolerance,100,ms
+E.2,paired,scoring_lattice,1/64,plus evaluation laws
+E.3,paired,forced_late_margin,1e-6,ms
+E.5,displayed_zero,bootstrap_seed,317,13 layout differences
+E.5,displayed_zero,resamples,20000,percentile interval
+F.9,encoding,positivity,1e-7,probability
+F.10,decoder,individual_draw_difference,1e-8,absolute violation probability
+F.11,time_cap,solver,HiGHS,objective uses violation probability and times in seconds
+F.11,time_cap,primal_tolerance,1e-9,primary solve
+F.11,time_cap,primal_and_dual_tolerance,1e-9,tie range
+F.11,time_cap,objective_slack,2e-9,violation probability
+G.1,drift,loss_cutoff,1e-7,probability
+G.2,prefix,LP_allowances,0|0.05|1,990 nominal laws at each allowance
+G.2,prefix,primal_and_dual_tolerance,1e-9,HiGHS
+G.3,calibration,extra_tables,0|1|2|4|7,next distinct perturbations in cyclic order
+G.3,calibration,first_stage_slack,2e-9,violation probability
+G.3,calibration,primal_tolerance,1e-9,HiGHS
+H.3,command_draw,seed,1607,NumPy generator restarted per checkpoint
